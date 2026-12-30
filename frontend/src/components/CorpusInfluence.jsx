@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, zeroRule } from "../lib/theme.js";
+import { css, referenceRule } from "../lib/theme.js";
 import { withShortLabels } from "./ForestPlot.jsx";
 
 // Bars per species. Past a few dozen a bar chart stops being read and starts
@@ -74,7 +74,7 @@ export default function CorpusInfluence({ ranking, byStudy }) {
         },
         y: { label: null, domain: here.map((r) => r.accession) },
         marks: [
-          Plot.ruleX([0], zeroRule(c)),
+          Plot.ruleX([0], referenceRule(c)),
           Plot.barX(here, {
             y: "accession",
             x: "mean_abs_shift",

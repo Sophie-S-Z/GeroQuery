@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import SurvivalCurves from "./SurvivalCurves.jsx";
-import { css } from "../lib/theme.js";
+import { css, referenceRule } from "../lib/theme.js";
 import { json } from "../lib/db.js";
 import { fmtHR, fmtHRInterval, fmtInt, fmtP } from "../lib/format.js";
 
@@ -49,7 +49,9 @@ export default function Mortality() {
       x: { label: "Hazard ratio per SD of age acceleration →", nice: true, grid: true },
       y: { label: null, domain: rows.map((r) => r.label) },
       marks: [
-        Plot.ruleX([1], { stroke: c.ink, strokeWidth: 1.75 }),
+        // A hazard ratio's no-effect reference is 1, not 0; same weight, same
+        // definition, so this cannot drift away from the other charts.
+        Plot.ruleX([1], referenceRule(c)),
         Plot.ruleY(rows, {
           y: "label",
           x1: "ci_low",
