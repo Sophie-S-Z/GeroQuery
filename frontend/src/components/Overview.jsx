@@ -3,6 +3,7 @@ import * as Plot from "@observablehq/plot";
 import { DATA_BASE, json } from "../lib/db.js";
 import { css } from "../lib/theme.js";
 import { fmtInt, fmtPct } from "../lib/format.js";
+import HeroPlate from "./HeroPlate.jsx";
 import { shortLabel } from "./ForestPlot.jsx";
 
 /**
@@ -64,10 +65,10 @@ export default function Overview({ onNavigate, onPick }) {
       { stage: "next study would too", n: pi.n_pi_excludes_zero, fill: c.ink },
     ];
     const chart = Plot.plot({
-      width: 680,
-      height: 150,
-      marginLeft: 196,
-      marginRight: 70,
+      width: 520,
+      height: 146,
+      marginLeft: 192,
+      marginRight: 62,
       marginTop: 6,
       marginBottom: 28,
       style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "11px" },
@@ -163,6 +164,7 @@ export default function Overview({ onNavigate, onPick }) {
   return (
     <div className="overview">
       <section className="overview-hero">
+        <div className="hero-text">
         <h1 className="overview-head">
           {pi
             ? `${fmtInt(pi.n_pi_excludes_zero)} of ${fmtInt(pi.n_with_pi)} genes change with age consistently enough that a new study would see it too.`
@@ -201,8 +203,20 @@ export default function Overview({ onNavigate, onPick }) {
           </span>
           <button type="submit">Search</button>
         </form>
+        </div>
 
-        {pi ? <div className="chart" ref={host} role="img" aria-label="Certainty funnel" /> : null}
+        {pi ? (
+          <div className="hero-evidence">
+            <figure className="hero-figure">
+              <HeroPlate funnel={pi} />
+              <figcaption className="hero-caption">
+                <span>{fmtInt(pi.n_with_pi)} pooled</span>
+                <span>{fmtInt(pi.n_pi_excludes_zero)} hold for the next study</span>
+              </figcaption>
+            </figure>
+            <div className="chart" ref={host} role="img" aria-label="Certainty funnel" />
+          </div>
+        ) : null}
       </section>
 
       {findings.length ? (

@@ -62,6 +62,58 @@
   --gap: 1.5rem;
 }
 
+/* Material, motion and shape.
+ *
+ * Every token below is DERIVED from the theme tokens above with color-mix, and
+ * so is written exactly once. That is deliberate: the two dark blocks in this
+ * file have to be kept in step by hand, and the comment on --null records what
+ * it cost when they drifted. A derived token cannot drift.
+ *
+ * "Lighter than the surface" means raised in both themes — light and dark both
+ * put --paper-raised above --paper — so one mix toward white serves both, and
+ * in dark it supplies the depth a shadow cannot: shadows barely register on a
+ * dark surface, so elevation there is carried by lift and a lit top edge.
+ */
+:root {
+  /* Hairlines. An alpha rule picks up whatever sits behind it, so a panel edge
+     over paper and the same edge over a sunken well stay in the same family
+     instead of one of them going muddy. */
+  --hairline: color-mix(in oklab, var(--ink) 13%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--ink) 28%, transparent);
+
+  /* Raised surfaces and the lit edge along their top. */
+  --lift-1: color-mix(in oklab, var(--paper), white 4%);
+  --lift-2: color-mix(in oklab, var(--paper), white 7.5%);
+  --edge: color-mix(in oklab, transparent, white 8%);
+
+  /* Shade is a fixed warm near-black, not var(--ink): in dark mode --ink is
+     nearly white, and a shadow drawn in it would glow. */
+  --shade: oklch(14% 0.014 70);
+  --shadow-1:
+    0 1px 1px color-mix(in oklab, var(--shade) 7%, transparent),
+    0 2px 6px color-mix(in oklab, var(--shade) 5%, transparent);
+  --shadow-2:
+    0 1px 1px color-mix(in oklab, var(--shade) 8%, transparent),
+    0 6px 20px -4px color-mix(in oklab, var(--shade) 12%, transparent);
+
+  /* Concentric radii: an inner corner is the outer corner minus the padding
+     between them, so curves stay parallel instead of drifting apart. The scale
+     is deliberately tight — this is an instrument, not a card deck. */
+  --r-outer: 5px;
+  --r-pad: 4px;
+  --r-inner: calc(var(--r-outer) - var(--r-pad));
+
+  /* Exponential ease-out. Motion decelerates the way a needle settles; nothing
+     here overshoots, because a measurement that bounces reads as unreliable. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 320ms;
+  /* An exit is about a fifth shorter than the entrance it replaces. */
+  --t-exit: 160ms;
+}
+
 /* Dark is applied by the explicit toggle and by the media query. The attribute
    selector is listed first and the media query guards on :not([data-theme]),
    so the toggle wins in both directions rather than only when it agrees with
@@ -187,7 +239,7 @@ li {
 
 /* Pressing a control should feel like pressing it. */
 button {
-  transition: transform 120ms ease-out;
+  transition: transform var(--t-fast) var(--ease);
 }
 
 button:active:not(:disabled) {
@@ -204,7 +256,7 @@ button:active:not(:disabled) {
 }
 
 main > * {
-  animation: enter 220ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation: enter var(--t-slow) var(--ease) backwards;
 }
 
 /* --- shell ---------------------------------------------------------------- */
@@ -215,14 +267,36 @@ main > * {
   min-height: 100%;
 }
 
+/* A dot screen over the whole page, fixed so it behaves like the grain of the
+   paper rather than something scrolling past.
+ *
+ * This is the one texture the product earns: a halftone is how a measured
+ * figure has been printed since the first scientific plates, so it says
+ * "printed result" rather than "decorated page". Kept near the threshold of
+ * visibility (~3.5% of ink) so it is felt and not seen, and pinned behind
+ * everything with a negative z-index; it never sits over a chart.
+ */
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--ink) 3.5%, transparent) 0.5px,
+    transparent 0.6px
+  );
+  background-size: 3px 3px;
+}
+
 .masthead {
   display: flex;
   align-items: baseline;
   gap: 1rem;
   flex-wrap: wrap;
   padding: 0.7rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper-raised);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--lift-1);
 }
 
 .wordmark {
@@ -268,7 +342,8 @@ main > * {
 .mode-flag {
   font-size: 0.72rem;
   padding: 0.15rem 0.5rem;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-outer);
   color: var(--ink-faint);
 }
 
@@ -279,8 +354,9 @@ main > * {
 
 .tabs {
   display: flex;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper-raised);
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in oklab, var(--lift-1) 88%, transparent);
+  backdrop-filter: blur(8px);
   padding: 0 1.25rem;
   overflow-x: auto;
   position: sticky;
@@ -327,7 +403,8 @@ main > * {
 .theme-toggle {
   appearance: none;
   background: none;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-outer);
   color: var(--ink-soft);
   font: inherit;
   font-size: 0.75rem;
@@ -380,10 +457,20 @@ main {
   font-family: var(--mono);
   font-size: 1rem;
   padding: 0.55rem 0.7rem;
-  background: var(--paper-raised);
+  background: var(--lift-1);
   color: var(--ink);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-outer);
   letter-spacing: 0.04em;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.search-field:focus {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 18%, transparent);
 }
 
 .search-field::placeholder {
@@ -471,15 +558,48 @@ main {
 
 /* --- readout -------------------------------------------------------------- */
 
+/* The readout settles rather than appearing: the rule draws itself under the
+   answer, and the verdict resolves a few pixels into place. It is the one
+   moment in the product worth marking, because it is the moment the tool
+   answers the question. Transform and opacity only, so nothing reflows, and
+   the global reduced-motion rule removes it entirely. */
 .readout-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  border-bottom: 2px solid var(--ink);
+  position: relative;
+  border-bottom: 2px solid transparent;
   padding-bottom: 0.5rem;
   margin-bottom: 1.1rem;
+}
+
+.readout-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  animation: draw-rule 520ms var(--ease) backwards;
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.readout-head .verdict {
+  animation: settle 420ms var(--ease) 90ms backwards;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
 }
 
 .gene-symbol {
@@ -575,7 +695,9 @@ main {
 
 .species-switch {
   display: inline-flex;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-outer);
+  overflow: hidden;
   margin-bottom: 1rem;
 }
 
@@ -604,10 +726,26 @@ main {
 /* --- panels, tables ------------------------------------------------------- */
 
 .panel {
-  border: 1px solid var(--rule);
-  background: var(--paper-raised);
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-outer);
+  background: var(--lift-1);
+  box-shadow: var(--shadow-1);
   padding: 1rem 1.1rem;
   margin-bottom: 1.4rem;
+}
+
+/* The lit top edge. On a dark surface this is what reads as "raised", since a
+   shadow has almost nothing to darken; in light it is near-invisible and the
+   shadow does the work. One rule covers both. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: var(--r-outer) var(--r-outer) 0 0;
+  background: linear-gradient(90deg, transparent, var(--edge) 18%, var(--edge) 82%, transparent);
+  pointer-events: none;
 }
 
 /* Section titles are labels, not measurements: sans, sentence case. Mono is
@@ -646,8 +784,17 @@ td {
   vertical-align: baseline;
 }
 
+/* Hovering a row is a reading aid, so it marks the row the way a finger on a
+   printed table would: a 1px neutral tick in the gutter and a faint wash. Not
+   a coloured stripe — --up and --down mean "rises" and "falls" and are never
+   borrowed to mean "pointed at". */
+tbody tr {
+  transition: background-color var(--t-fast) var(--ease);
+}
+
 tbody tr:hover {
-  background: var(--paper-sunken);
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+  box-shadow: inset 1px 0 0 var(--ink-faint);
 }
 
 td.num,
@@ -724,7 +871,8 @@ th.num {
 /* --- states --------------------------------------------------------------- */
 
 .state {
-  border: 1px dashed var(--rule-strong);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-outer);
   padding: 2.5rem 1.5rem;
   text-align: center;
   color: var(--ink-faint);
@@ -756,10 +904,15 @@ th.num {
   }
 }
 
+/* A failure is stated, not decorated. (It used to carry a 3px coloured stripe
+   down one side, which borrows the "rises with age" colour for something that
+   is not a measurement at all.) */
 .error {
-  border-left: 3px solid var(--up);
+  border: 1px solid color-mix(in oklab, var(--up) 35%, transparent);
+  border-radius: var(--r-outer);
   padding: 0.7rem 0.9rem;
   background: var(--up-wash);
+  color: var(--ink);
   font-size: 0.78rem;
 }
 
@@ -860,23 +1013,65 @@ th.num {
 
 /* --- overview / landing --------------------------------------------------- */
 
-/* Graph-paper dots behind the headline, fading out downward: an instrument
-   earns exactly one texture, the one measurements are drawn on. */
+/* The hero is a spread: the argument on the left, the plate it is drawn from
+   on the right. The headline wraps at ~22ch, so a single column left half the
+   width empty; the plate is what that space is for. */
 .overview-hero {
-  position: relative;
-  isolation: isolate;
   padding: 1.6rem 0 0.4rem;
   margin-bottom: 1.6rem;
 }
 
-.overview-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(var(--rule) 1px, transparent 1.3px);
-  background-size: 18px 18px;
-  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+@media (min-width: 1040px) {
+  .overview-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .hero-evidence {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0.4rem;
+  }
+}
+
+/* A specimen, framed and labelled, rather than a wash behind the words: the
+   text keeps clean paper to sit on and the screen gets to be fully itself. */
+.hero-figure {
+  margin: 0 0 1.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-outer);
+  background: var(--paper-sunken);
+  padding: var(--r-pad);
+}
+
+.hero-plate {
+  display: block;
+  width: 100%;
+  height: 11.5rem;
+  border-radius: var(--r-inner);
+  /* The sparse end dissolves into the plate rather than stopping at a line. */
+  mask-image: linear-gradient(to right, #000 72%, transparent 99%);
+}
+
+.hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.35rem 0.15rem;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+}
+
+.hero-caption span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 1039px) {
+  .hero-plate {
+    height: 8rem;
+  }
 }
 
 .overview-head {
@@ -903,13 +1098,18 @@ th.num {
   align-items: center;
   max-width: 34rem;
   margin: 0 0 1.8rem;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper-raised);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-outer);
+  background: var(--lift-1);
+  box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
 }
 
 .overview-search:focus-within {
   border-color: var(--ink);
-  box-shadow: 0 0 0 1px var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus) 18%, transparent);
 }
 
 .overview-search input {
@@ -925,10 +1125,14 @@ th.num {
   padding: 0.75rem 0.9rem;
 }
 
+/* Concentric: the button sits inside the field with --r-pad of inset, so its
+   corner is the field's corner minus that padding. */
 .overview-search button {
   appearance: none;
   align-self: stretch;
+  margin: var(--r-pad);
   border: 0;
+  border-radius: var(--r-inner);
   background: var(--ink);
   color: var(--paper);
   font: inherit;
@@ -941,8 +1145,9 @@ th.num {
   font-family: var(--mono);
   font-size: 0.72rem;
   color: var(--ink-faint);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--hairline-strong);
   border-bottom-width: 2px;
+  border-radius: 3px;
   padding: 0 0.35rem;
 }
 
@@ -966,7 +1171,8 @@ th.num {
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper-sunken);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-outer);
   padding: 0.6rem 0.8rem;
   margin: 0.6rem 0 0.8rem;
   overflow-x: auto;
@@ -983,7 +1189,7 @@ th.num {
 
 .findings li {
   border-bottom: 1px solid var(--rule);
-  animation: enter 220ms cubic-bezier(0.2, 0, 0, 1) backwards;
+  animation: enter var(--t-slow) var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 30ms + 80ms);
 }
 
@@ -1017,7 +1223,9 @@ th.num {
 
 .finding-arrow {
   color: var(--ink-faint);
-  transition: transform 150ms ease-out;
+  transition:
+    transform var(--t-base) var(--ease),
+    color var(--t-base) var(--ease);
 }
 
 .findings button:hover .finding-arrow {
@@ -1083,7 +1291,12 @@ footer a {
   font-size: 0.82rem;
   padding: 0.45rem 0.9rem;
   border: 1px solid var(--ink);
+  border-radius: var(--r-outer);
   cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
 }
 
 .button-primary {
@@ -1095,7 +1308,7 @@ footer a {
 .button-quiet {
   background: none;
   color: var(--ink-soft);
-  border-color: var(--rule-strong);
+  border-color: var(--hairline-strong);
 }
 
 .button-quiet:hover {
@@ -1163,7 +1376,7 @@ footer a {
    marker moves on screen, so it eases in and out. Readers who asked for reduced
    motion never start a transition. */
 ::view-transition-old(view) {
-  animation: fade-out 180ms ease-in both;
+  animation: fade-out var(--t-exit) ease-in both;
 }
 
 ::view-transition-new(view) {

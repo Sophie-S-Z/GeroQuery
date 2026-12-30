@@ -350,7 +350,9 @@ export default function GeneView({ symbol, species, onPick, onSpecies }) {
 
         {!loading && (here || contrasts?.length) ? (
           <>
-            <div className="readout-head">
+            {/* Keyed on the answer being shown, so the readout re-settles when
+                the gene or the species changes rather than swapping silently. */}
+            <div className="readout-head" key={`${symbol}:${species}`}>
               <div>
                 <h1 className="gene-symbol">{symbol}</h1>
                 <p className="gene-meta">
