@@ -134,6 +134,7 @@ def test_every_tool_returns_json_over_the_wire():
     arguments = {
         "gene_aging_signature": {"gene": "CDKN1A"},
         "geneset_aging_signature": {"genes": ["CDKN1A", "IGF1"]},
+        "gene_knockdown_effect": {"gene": "DICER1"},
         "intervention_effect": {"name": "rapamycin"},
         "list_studies": {},
         "data_provenance": {},

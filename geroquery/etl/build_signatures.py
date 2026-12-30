@@ -39,6 +39,7 @@ import argparse
 import functools
 import hashlib
 import multiprocessing
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
@@ -272,7 +273,15 @@ def archs4_frames(
             context = multiprocessing.get_context("spawn")
             # Recycled every few contrasts: h5py's index and metadata caches grow
             # as a worker reads across the file, and a fresh process returns it.
-            with ProcessPoolExecutor(workers, mp_context=context, max_tasks_per_child=8) as pool:
+            #
+            # max_tasks_per_child landed in 3.11 and raises TypeError on 3.10,
+            # which this package still supports. On 3.10 the workers live for
+            # the whole run: it costs memory, not correctness.
+            if sys.version_info >= (3, 11):
+                pool = ProcessPoolExecutor(workers, mp_context=context, max_tasks_per_child=8)
+            else:
+                pool = ProcessPoolExecutor(workers, mp_context=context)
+            with pool:
                 estimated = list(pool.map(_archs4_effects, jobs))
         else:
             estimated = [_archs4_effects(job) for job in jobs]
