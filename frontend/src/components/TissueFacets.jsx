@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css } from "../lib/theme.js";
+import { css, zeroRule } from "../lib/theme.js";
 import { contrastInterval, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -49,7 +49,7 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
     const charts = tissues.map((tissue) => {
       const here = rows.filter((r) => r.tissue === tissue).sort((a, b) => a.effect_size - b.effect_size);
       const marks = [
-        Plot.ruleX([0], { stroke: c.ink, strokeWidth: 1.75 }),
+        Plot.ruleX([0], zeroRule(c)),
         ...(pooled
           ? [Plot.ruleX([pooled.g], { stroke: c.inkFaint, strokeWidth: 1, strokeDasharray: "3,3" })]
           : []),

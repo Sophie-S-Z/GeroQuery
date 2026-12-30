@@ -192,8 +192,12 @@ export async function effectDistribution(species, binWidth = 0.1) {
   const counts = new Map();
   for (const row of rows) {
     if (row.species !== species) continue;
-    if (row.g < -3 || row.g > 3) continue;
-    const bin = Math.round(Math.floor(row.g / binWidth) * binWidth * 1e4) / 1e4;
+    // Clamped into the end bins rather than dropped. The display range is
+    // [-3, +3]; two mouse genes currently sit outside it, and discarding them
+    // would quietly make the histogram total less than the corpus it claims
+    // to show. The edge bins mean "at or beyond", which is the usual reading.
+    const g = Math.min(3, Math.max(-3, row.g));
+    const bin = Math.round(Math.floor(g / binWidth) * binWidth * 1e4) / 1e4;
     const key = `${row.verdict}|${bin}`;
     const entry = counts.get(key);
     if (entry) entry.n += 1;
