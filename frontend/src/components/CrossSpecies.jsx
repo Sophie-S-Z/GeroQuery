@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { json } from "../lib/db.js";
-import { css } from "../lib/theme.js";
+import { css, zeroRule } from "../lib/theme.js";
 import { fmtEffect } from "../lib/format.js";
 
 /**
@@ -65,8 +65,8 @@ export default function CrossSpecies({ onPick }) {
       x: { domain: [lo, hi], label: "human pooled g →", grid: true, nice: true },
       y: { domain: [lo, hi], label: "↑ mouse pooled g", grid: true, nice: true },
       marks: [
-        Plot.ruleX([0], { stroke: c.rule, strokeWidth: 1 }),
-        Plot.ruleY([0], { stroke: c.rule, strokeWidth: 1 }),
+        Plot.ruleX([0], zeroRule(c)),
+        Plot.ruleY([0], zeroRule(c)),
         // Identity: the reference the question is actually about.
         Plot.link([{ x1: lo, y1: lo, x2: hi, y2: hi }], {
           x1: "x1",

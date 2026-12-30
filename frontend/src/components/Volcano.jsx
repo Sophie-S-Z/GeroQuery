@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { css } from "../lib/theme.js";
+import { css, zeroRule } from "../lib/theme.js";
 import { volcanoPoints } from "../lib/db.js";
 import { fmtEffect, fmtInt, fmtLfsr } from "../lib/format.js";
 
@@ -112,7 +112,7 @@ export default function Volcano({ species, onPick, onSpecies }) {
       },
       marks: [
         // Zero, heavier than the grid, as everywhere else in this app.
-        Plot.ruleX([0], { stroke: c.ink, strokeWidth: 1.75 }),
+        Plot.ruleX([0], zeroRule(c)),
         // The 5% guide. Dashed and unlabelled as a threshold, because it is not
         // one — nothing filters on it.
         Plot.ruleY([-Math.log10(GUIDE)], {

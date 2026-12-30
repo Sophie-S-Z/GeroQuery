@@ -35,6 +35,21 @@ export function css() {
 }
 
 /**
+ * x = 0 is the protagonist: the whole claim of this tool is that an interval
+ * can cross zero and mean "we cannot tell", so the zero line is a structural
+ * element and is drawn heavier than any other rule on the page.
+ *
+ * It lives here because it had drifted. Four charts drew it in ink at 1.75;
+ * six drew it in --rule at 1, which is lighter than their own grid, so the
+ * reference the reader is meant to measure against receded behind the
+ * scaffolding. One definition cannot drift.
+ *
+ * For a zero that is an axis floor rather than a no-change reference — the
+ * bottom of a survival curve — use an ordinary light rule instead.
+ */
+export const zeroRule = (c) => ({ stroke: c.ink, strokeWidth: 1.75 });
+
+/**
  * Light/dark with an explicit override that beats the system preference in
  * both directions.
  *

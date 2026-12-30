@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css } from "../lib/theme.js";
+import { css, zeroRule } from "../lib/theme.js";
 import { shortLabel, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -49,7 +49,7 @@ export default function LeaveOneOut({ contrasts, pooled, symbol }) {
     const marks = [
       // Zero, faint — so a reader can see whether dropping a contrast ever
       // moves the estimate across the line the whole tool is about.
-      Plot.ruleX([0], { stroke: c.rule, strokeWidth: 1 }),
+      Plot.ruleX([0], zeroRule(c)),
       // The full pooled estimate: the thing every row is compared against.
       Plot.ruleX([pooled.g], { stroke: c.ink, strokeWidth: 1.75 }),
       // The jump: a segment from the full estimate to the leave-one-out one,

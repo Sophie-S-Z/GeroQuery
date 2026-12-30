@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { css } from "../lib/theme.js";
+import { css, zeroRule } from "../lib/theme.js";
 import { effectDistribution, panelSummary, topGenes } from "../lib/db.js";
 import { fmtEffect, fmtInterval, fmtLfsr } from "../lib/format.js";
 
@@ -63,7 +63,7 @@ export default function Landscape({ species, direction, onPick, onSpecies, onDir
           title: (d) => `g ≈ ${d.bin.toFixed(1)}\n${d.n} genes\n${d.verdict}`,
         }),
         // Zero again, and again heavier than the grid.
-        Plot.ruleX([0], { stroke: c.ink, strokeWidth: 1.75 }),
+        Plot.ruleX([0], zeroRule(c)),
         Plot.ruleY([0], { stroke: c.rule }),
       ],
     });
