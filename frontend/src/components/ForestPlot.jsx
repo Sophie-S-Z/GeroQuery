@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, zeroRule } from "../lib/theme.js";
+import { css, referenceRule } from "../lib/theme.js";
 
 /**
  * The forest plot. One row per contrast, each a 95% interval around a
@@ -101,7 +101,7 @@ export default function ForestPlot({ contrasts, pooled, symbol }) {
 
     const marks = [
       // The zero rule, first so everything else sits above it.
-      Plot.ruleX([0], zeroRule(c)),
+      Plot.ruleX([0], referenceRule(c)),
       Plot.ruleY(rows, {
         y: "label",
         x1: "low",

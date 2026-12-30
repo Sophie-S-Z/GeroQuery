@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, zeroRule } from "../lib/theme.js";
+import { css, referenceRule } from "../lib/theme.js";
 import { volcanoPoints } from "../lib/db.js";
 import { fmtEffect, fmtInt, fmtLfsr } from "../lib/format.js";
 
@@ -36,8 +36,14 @@ import { fmtEffect, fmtInt, fmtLfsr } from "../lib/format.js";
  */
 
 /** lfsr = 0 rounds to an infinite ordinate; clamp to the smallest value the
- *  export's five-decimal rounding can actually represent. */
+ *  export's five-decimal rounding can actually represent. The ordinate it
+ *  produces is the ceiling of this chart, and the top tick is labelled "≥"
+ *  because the pile-up there is real: 393 mouse genes carry an lfsr of exactly
+ *  0, and 484 (1.4% of the species) sit at or under the floor. Drawn without
+ *  that mark they read as "certainty is exactly 5", which is a measurement the
+ *  chart cannot make — they are only "5 or more". */
 const LFSR_FLOOR = 1e-5;
+const CEILING = -Math.log10(LFSR_FLOOR);
 const GUIDE = 0.05;
 
 export default function Volcano({ species, onPick, onSpecies }) {
@@ -74,15 +80,30 @@ export default function Volcano({ species, onPick, onSpecies }) {
   }, [rows]);
 
   /** Genes worth naming: most certain, not most extreme. Labelling the extremes
-   *  would be the winner's curse drawn in text. */
-  const labelled = useMemo(
-    () =>
-      [...points]
-        .filter((r) => r.lfsr <= 0.01)
-        .sort((a, b) => Math.abs(b.g_shrunk ?? b.g) - Math.abs(a.g_shrunk ?? a.g))
-        .slice(0, 12),
-    [points],
-  );
+   *  would be the winner's curse drawn in text.
+   *
+   *  Spaced, not just ranked. Hundreds of mouse genes share the ceiling exactly,
+   *  so a plain top-12 put most of its labels on one horizontal line and they
+   *  overprinted into an unreadable smear. A candidate is skipped when it
+   *  crowds an already-chosen label on *both* axes; ranking is otherwise
+   *  untouched, so the names are still the strongest well-measured effects. */
+  const labelled = useMemo(() => {
+    if (!points.length) return [];
+    const xs = points.map((r) => r.g);
+    const gapX = (Math.max(...xs) - Math.min(...xs)) * 0.07;
+    const gapY = 0.35;
+    const chosen = [];
+    for (const r of [...points]
+      .filter((r) => r.lfsr <= 0.01)
+      .sort((a, b) => Math.abs(b.g_shrunk ?? b.g) - Math.abs(a.g_shrunk ?? a.g))) {
+      if (chosen.length >= 12) break;
+      const crowded = chosen.some(
+        (o) => Math.abs(o.g - r.g) < gapX && Math.abs(o.certainty - r.certainty) < gapY,
+      );
+      if (!crowded) chosen.push(r);
+    }
+    return chosen;
+  }, [points]);
 
   useEffect(() => {
     if (!host.current || !points.length) return undefined;
@@ -105,6 +126,8 @@ export default function Volcano({ species, onPick, onSpecies }) {
         label: "↑ certainty of direction  −log₁₀(lfsr)",
         grid: true,
         nice: true,
+        // The top of this axis is a clamp, not a reading.
+        tickFormat: (v) => (v >= CEILING ? `≥${CEILING}` : `${v}`),
       },
       color: {
         domain: ["decreases", "no_evidence", "increases"],
@@ -112,7 +135,7 @@ export default function Volcano({ species, onPick, onSpecies }) {
       },
       marks: [
         // Zero, heavier than the grid, as everywhere else in this app.
-        Plot.ruleX([0], zeroRule(c)),
+        Plot.ruleX([0], referenceRule(c)),
         // The 5% guide. Dashed and unlabelled as a threshold, because it is not
         // one — nothing filters on it.
         Plot.ruleY([-Math.log10(GUIDE)], {
@@ -142,15 +165,17 @@ export default function Volcano({ species, onPick, onSpecies }) {
           strokeWidth: 1.2,
           r: 3.4,
         }),
-        Plot.text(labelled, {
-          x: "g",
-          y: "certainty",
-          text: "symbol",
-          dy: -9,
-          fill: c.ink,
-          fontSize: 10,
-          fontFamily: c.mono,
-        }),
+        // `dy` is a constant in Plot, so the two cases are two marks: a label
+        // on the ceiling has no room above it and would print over the axis
+        // title, so it hangs below its point instead.
+        Plot.text(
+          labelled.filter((d) => d.certainty < CEILING),
+          { x: "g", y: "certainty", text: "symbol", dy: -9, fill: c.ink, fontSize: 10, fontFamily: c.mono },
+        ),
+        Plot.text(
+          labelled.filter((d) => d.certainty >= CEILING),
+          { x: "g", y: "certainty", text: "symbol", dy: 13, fill: c.ink, fontSize: 10, fontFamily: c.mono },
+        ),
       ],
     });
 
