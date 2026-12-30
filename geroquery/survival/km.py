@@ -104,7 +104,9 @@ def weighted_kaplan_meier(
     event_times, surv = _steps(t, e, w)
     # S(t) is right-continuous step: the value at grid point x is the survival
     # after the last event time <= x (1.0 before the first event).
-    s_at = np.ones(len(g), dtype=float)
+    # Annotated loosely: np.ones infers a 1-D shape while np.where widens it,
+    # and the two stubs disagree across the Python versions this supports.
+    s_at: np.ndarray = np.ones(len(g), dtype=float)
     if len(event_times):
         idx = np.searchsorted(event_times, g, side="right") - 1
         s_at = np.where(idx >= 0, surv[np.clip(idx, 0, len(surv) - 1)], 1.0)
