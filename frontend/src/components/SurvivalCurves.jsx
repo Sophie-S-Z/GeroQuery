@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
 import { css } from "../lib/theme.js";
 
@@ -35,7 +35,10 @@ function endLabels(quartiles) {
 
 export default function SurvivalCurves({ survival }) {
   const host = useRef(null);
-  const quartiles = survival?.quartiles ?? [];
+  // Memoized because of the fallback: `?? []` builds a new array on every
+  // render when the cohort has not been built, so the effect below saw a new
+  // dependency each time and redrew the whole chart on every render.
+  const quartiles = useMemo(() => survival?.quartiles ?? [], [survival]);
 
   useEffect(() => {
     if (!host.current || quartiles.length < 2) return undefined;

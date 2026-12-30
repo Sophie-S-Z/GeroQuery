@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, zeroRule } from "../lib/theme.js";
+import { css, referenceRule } from "../lib/theme.js";
 import { contrastInterval, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -26,6 +26,9 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
 
   useEffect(() => {
     if (!host.current || !contrasts?.length) return undefined;
+    // Captured now: the cleanup runs after React may have pointed the ref at a
+    // different node, and clearing the wrong one would wipe a live chart.
+    const node = host.current;
     const c = css();
     const colour = { increases: c.up, decreases: c.down, no_evidence: c.null_ };
 
@@ -49,7 +52,7 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
     const charts = tissues.map((tissue) => {
       const here = rows.filter((r) => r.tissue === tissue).sort((a, b) => a.effect_size - b.effect_size);
       const marks = [
-        Plot.ruleX([0], zeroRule(c)),
+        Plot.ruleX([0], referenceRule(c)),
         ...(pooled
           ? [Plot.ruleX([pooled.g], { stroke: c.inkFaint, strokeWidth: 1, strokeDasharray: "3,3" })]
           : []),
@@ -94,8 +97,8 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
       return panel;
     });
 
-    host.current.replaceChildren(...charts);
-    return () => host.current?.replaceChildren();
+    node.replaceChildren(...charts);
+    return () => node.replaceChildren();
   }, [contrasts, pooled, symbol]);
 
   if (!contrasts?.length) return null;

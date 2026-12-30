@@ -86,6 +86,10 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      # Lint is committed (frontend/eslint.config.mjs), not improvised per run.
+      # It carries the react-hooks rules, which is what catches a chart effect
+      # redrawing on every render or a cleanup clearing the wrong node.
+      - run: npm run lint
       # Colour is validated, not chosen (VISUAL_AND_STATISTICAL_PLAN §1 rule 4).
       # Fails the build if any theme's verdict fills drift below the §6 floors —
       # the defect that half-shipped once, fixed in one dark path and not the other.
