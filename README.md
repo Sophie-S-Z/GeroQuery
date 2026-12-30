@@ -4,7 +4,11 @@
 contrasts from 203 GEO studies — with an interval wide enough to admit when the
 data cannot support a claim.**
 
+**▶ Open it: [https://sophie-s-z.github.io/GeroQuery/](https://sophie-s-z.github.io/GeroQuery/)** — no install, no account, no backend. The whole
+corpus loads into the browser and every query runs locally.
+
 [![CI](https://github.com/Sophie-S-Z/GeroQuery/actions/workflows/ci.yml/badge.svg)](https://github.com/Sophie-S-Z/GeroQuery/actions)
+[![Deploy](https://github.com/Sophie-S-Z/GeroQuery/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Sophie-S-Z/GeroQuery/actions/workflows/deploy-pages.yml)
 · License: MIT · Python ≥3.10
 
 ---
@@ -358,6 +362,11 @@ geroquery-mcp                       # stdio transport
 ---
 
 ## Deploying the site
+
+**Live at [https://sophie-s-z.github.io/GeroQuery/](https://sophie-s-z.github.io/GeroQuery/)**, published by
+[`deploy-pages.yml`](.github/workflows/deploy-pages.yml) on every push to `main`
+that touches `frontend/`. GitHub Pages is free for a public repository, and the
+site is static, so there is nothing to keep running and nothing to pay for.
 
 The front end is fully static, so it hosts free anywhere.
 

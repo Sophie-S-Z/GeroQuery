@@ -73,18 +73,31 @@ data version that identifies exactly which corpus a deployed site is showing.
 
 ---
 
-## Alternative — GitHub Pages (no new account)
+## Where it is actually published — GitHub Pages
 
-Free, and the repo is already on GitHub. Slightly worse than Cloudflare
-(bandwidth is soft-capped at 100 GB/month and it is a little slower), but it
-needs no third-party signup.
+**Live: <https://sophie-s-z.github.io/GeroQuery/>**
 
-A workflow is committed at `.github/workflows/deploy-pages.yml`. To turn it on:
+Free, and the repo is already on GitHub, so there is no third-party signup and
+nothing to pay for. Bandwidth is soft-capped at 100 GB/month, which the site
+sits well inside: a visitor fetches `pooled.parquet` (4.5 MB), one 64th of the
+contrast table, and a few small JSON files — not the 77 MB the data directory
+weighs in total.
 
-1. **Repo → Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. Push to `main`, or run the workflow manually from the Actions tab.
+`.github/workflows/deploy-pages.yml` publishes on every push to `main` that
+touches `frontend/`. Pages is already set to **Source: GitHub Actions**.
 
-The site lands at `https://sophie-s-z.github.io/GeroQuery/`.
+### The guard that kept it unpublished
+
+Every deploy from the first one to 2026-12-30 failed, so the site was never
+served. The workflow's pre-flight checked for `frontend/public/data/contrasts.parquet`,
+a single file that stopped existing when the per-study table was sharded into
+`contrasts/NN.parquet`. The guard was never updated, so it failed before the
+build step on every run and reported only that a committed data file was
+missing.
+
+It now checks the files that actually ship and compares the shard count against
+`CONTRAST_SHARDS` in `geroquery/etl/build_frontend_data.py`, rather than
+repeating the number, so the two cannot drift apart again.
 
 The workflow sets `BASE_PATH=/GeroQuery/` because GitHub Pages serves project
 sites from a subpath. `vite.config.js` reads it, and `DATA_BASE` in
