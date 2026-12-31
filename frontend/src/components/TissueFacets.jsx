@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { contrastInterval, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -97,7 +97,7 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
       return panel;
     });
 
-    node.replaceChildren(...charts);
+    node.replaceChildren(...charts.map(plotted));
     return () => node.replaceChildren();
   }, [contrasts, pooled, symbol]);
 

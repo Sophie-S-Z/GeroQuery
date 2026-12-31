@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { json, knockdownsScoredTwice, replicatingKnockdowns } from "../lib/db.js";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 
 /**
  * The perturbation layer — a separate surface, on purpose.
@@ -68,7 +68,7 @@ export default function Perturbation({ onPick }) {
         }),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [both]);
 
@@ -89,6 +89,13 @@ export default function Perturbation({ onPick }) {
 
   return (
     <div className="stack">
+      <div className="readout-head">
+        <div>
+          <h1 className="section-title">Perturbation</h1>
+          <p className="gene-meta">What a CRISPRi knockdown does, held apart from the observational corpus</p>
+        </div>
+      </div>
+
       <div className="panel">
         <h2 className="panel-title">What happens when the gene is switched off</h2>
         <p className="note" style={{ maxWidth: "74ch" }}>
@@ -107,7 +114,7 @@ export default function Perturbation({ onPick }) {
 
       <div className="panel">
         <h2 className="panel-title">Which aging genes can be asked at all</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -168,7 +175,7 @@ export default function Perturbation({ onPick }) {
         <h2 className="panel-title">
           Genes whose knockdown replicates across both cell lines ({meta.n_replicating})
         </h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

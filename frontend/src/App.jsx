@@ -155,14 +155,13 @@ export default function App() {
         onHome={() => update({ view: "overview" })}
       />
 
-      <nav className="tabs" role="tablist" aria-label="Views">
+      <nav className="tabs" aria-label="Views">
         {VIEWS.map(([key, label]) => (
           <button
             key={key}
             type="button"
-            role="tab"
             className="tab"
-            aria-selected={state.view === key}
+            aria-current={state.view === key ? "page" : undefined}
             onClick={() => withTransition(() => update({ view: key }))}
           >
             {label}

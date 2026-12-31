@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { DATA_BASE, json } from "../lib/db.js";
-import { chartStyle, css } from "../lib/theme.js";
+import { chartStyle, css, plotted } from "../lib/theme.js";
 import { fmtInt, fmtPct } from "../lib/format.js";
 import HeroPlate from "./HeroPlate.jsx";
 import { shortLabel } from "./ForestPlot.jsx";
@@ -88,7 +88,7 @@ export default function Overview({ onNavigate, onPick }) {
         }),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [pi]);
 

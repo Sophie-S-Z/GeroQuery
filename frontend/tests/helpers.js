@@ -35,7 +35,7 @@ export async function waitForGene(page) {
 
 /** Every text label on a Plot y-axis, in draw order. */
 export async function axisLabels(chart, axis = "y") {
-  return chart.locator(`svg [aria-label="${axis}-axis tick label"] text`).allTextContents();
+  return chart.locator(`svg [data-plot="${axis}-axis tick label"] text`).allTextContents();
 }
 
 /**

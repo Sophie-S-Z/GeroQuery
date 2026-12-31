@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { json } from "../lib/db.js";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { fmtEffect } from "../lib/format.js";
 
 /**
@@ -105,7 +105,7 @@ export default function CrossSpecies({ onPick }) {
       ],
     });
 
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [data]);
 
@@ -198,7 +198,7 @@ export default function CrossSpecies({ onPick }) {
 
       <div className="panel">
         <h2 className="panel-title">Genes resolved in both species</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

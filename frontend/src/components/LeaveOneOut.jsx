@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { shortLabel, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -95,7 +95,7 @@ export default function LeaveOneOut({ contrasts, pooled, symbol }) {
       marks,
     });
 
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [usable, pooled, symbol]);
 

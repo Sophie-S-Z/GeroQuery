@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { volcanoPoints } from "../lib/db.js";
 import { fmtEffect, fmtInt, fmtLfsr } from "../lib/format.js";
 
@@ -179,12 +179,19 @@ export default function Volcano({ species, onPick, onSpecies }) {
       ],
     });
 
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [points, labelled]);
 
   return (
     <>
+      <div className="readout-head">
+        <div>
+          <h1 className="section-title">Certainty</h1>
+          <p className="gene-meta">Effect size against the confidence the corpus has in it</p>
+        </div>
+      </div>
+
       <div className="panel">
         <h2 className="panel-title">Effect against certainty — {species}</h2>
         {error ? <p className="error">{error}</p> : null}
@@ -243,7 +250,7 @@ export default function Volcano({ species, onPick, onSpecies }) {
 
       <div className="panel">
         <h2 className="panel-title">Most certain direction — {species}</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

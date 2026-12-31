@@ -207,7 +207,7 @@ function Knockdown({ geneId }) {
         </p>
       ) : (
         <>
-          <div className="table-scroll">
+          <div className="table-scroll" tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -440,7 +440,7 @@ export default function GeneView({ symbol, species, onPick, onSpecies }) {
             {here?.k_array != null && here?.k_rnaseq != null ? (
               <div className="panel">
                 <h2 className="panel-title">Arrays and RNA-seq, pooled apart</h2>
-                <div className="table-scroll">
+                <div className="table-scroll" tabIndex={0}>
                   <table>
                     <thead>
                       <tr>
@@ -499,7 +499,7 @@ export default function GeneView({ symbol, species, onPick, onSpecies }) {
             {other.length ? (
               <div className="panel">
                 <h2 className="panel-title">Other species</h2>
-                <div className="table-scroll">
+                <div className="table-scroll" tabIndex={0}>
                   <table>
                     <thead>
                       <tr>
@@ -543,7 +543,7 @@ export default function GeneView({ symbol, species, onPick, onSpecies }) {
 
             <div className="panel">
               <h2 className="panel-title">Contrast table</h2>
-              <div className="table-scroll">
+              <div className="table-scroll" tabIndex={0}>
                 <table>
                   <thead>
                     <tr>

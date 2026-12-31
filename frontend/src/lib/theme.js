@@ -35,6 +35,30 @@ export function css() {
 }
 
 /**
+ * Move Plot's group labels out of ARIA.
+ *
+ * ARIA prohibits aria-label on <g>: it carries no role, so there is nothing
+ * for the name to name, and assistive technology may ignore it. Observable
+ * Plot writes one per mark and axis anyway, which was the last accessibility
+ * violation in the app.
+ *
+ * They are kept rather than deleted, as data-plot. They describe the
+ * renderer's structure — "bar", "rule", "x-axis tick label" — which is real
+ * information about the chart and is what the tests use to read an axis back.
+ * Only the channel was wrong.
+ *
+ * Each chart's numbers are in a table beside it; that table, not the SVG, is
+ * what a screen reader is meant to read.
+ */
+export const plotted = (node) => {
+  for (const g of node.querySelectorAll("g[aria-label]")) {
+    g.dataset.plot = g.getAttribute("aria-label");
+    g.removeAttribute("aria-label");
+  }
+  return node;
+};
+
+/**
  * The shared frame every chart is drawn in.
  *
  * Twelve charts each wrote this object out by hand, and the only thing that
