@@ -77,7 +77,7 @@ export default function TissueFacets({ contrasts, pooled, symbol }) {
         }),
       ];
       const chart = Plot.plot({
-        marginLeft: 150,
+        marginLeft: 164,
         marginRight: 14,
         marginTop: 26,
         marginBottom: 30,

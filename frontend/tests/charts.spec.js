@@ -61,6 +61,10 @@ for (const [name, route] of ROUTES) {
       await expect(page.locator(".chart svg, .facet svg").first()).toBeVisible({
         timeout: 30_000,
       });
+      // Measure the real face. Until the bundled mono has loaded, Chromium
+      // lays these labels out in a fallback whose metrics differ, which would
+      // make this test report a clip that no reader ever sees.
+      await page.evaluate(() => document.fonts.ready);
       // Charts draw in an effect after the data resolves; let the last one land.
       await page.waitForTimeout(900);
       expect(await clippedText(page)).toEqual([]);

@@ -171,7 +171,7 @@ export default function ForestPlot({ contrasts, pooled, symbol }) {
     }
 
     const chart = Plot.plot({
-      marginLeft: 150,
+      marginLeft: 164,
       marginRight: 18,
       marginTop: 8,
       marginBottom: 34,

@@ -76,7 +76,7 @@ export default function LeaveOneOut({ contrasts, pooled, symbol }) {
     ];
 
     const chart = Plot.plot({
-      marginLeft: 150,
+      marginLeft: 164,
       marginRight: 16,
       marginTop: 8,
       marginBottom: 34,
