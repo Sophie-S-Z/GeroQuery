@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { withShortLabels } from "./ForestPlot.jsx";
 
 // Bars per species. Past a few dozen a bar chart stops being read and starts
@@ -110,7 +110,7 @@ export default function CorpusInfluence({ ranking, byStudy }) {
       return figure;
     });
 
-    node.replaceChildren(...panels);
+    node.replaceChildren(...panels.map(plotted));
     return () => node.replaceChildren();
   }, [ranking, byStudy]);
 

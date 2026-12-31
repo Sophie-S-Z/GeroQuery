@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { effectDistribution, panelSummary, topGenes } from "../lib/db.js";
 import { fmtEffect, fmtInterval, fmtLfsr } from "../lib/format.js";
 
@@ -67,7 +67,7 @@ export default function Landscape({ species, direction, onPick, onSpecies, onDir
         Plot.ruleY([0], { stroke: c.rule }),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [bins]);
 
@@ -75,6 +75,13 @@ export default function Landscape({ species, direction, onPick, onSpecies, onDir
 
   return (
     <>
+      <div className="readout-head">
+        <div>
+          <h1 className="section-title">Landscape</h1>
+          <p className="gene-meta">Every pooled gene, by the size and direction of its effect</p>
+        </div>
+      </div>
+
       <div className="panel">
         <h2 className="panel-title">Distribution of pooled effects — {species}</h2>
         {error ? <p className="error">{error}</p> : null}
@@ -124,7 +131,7 @@ export default function Landscape({ species, direction, onPick, onSpecies, onDir
             </button>
           ))}
         </div>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

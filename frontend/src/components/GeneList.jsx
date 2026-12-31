@@ -10,7 +10,7 @@ import {
   fmtLfsr,
   fmtPct,
 } from "../lib/format.js";
-import { chartStyle, css } from "../lib/theme.js";
+import { chartStyle, css, plotted } from "../lib/theme.js";
 
 const MAX_GENES = 2000;
 
@@ -146,7 +146,7 @@ export default function GeneList({ genes, species, onUpdate, onPick }) {
         ),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [result, background, species]);
 
@@ -293,7 +293,7 @@ export default function GeneList({ genes, species, onUpdate, onPick }) {
                     Download CSV
                   </button>
                 </div>
-                <div className="table-scroll">
+                <div className="table-scroll" tabIndex={0}>
                   <table className="list-table">
                     <thead>
                       <tr>

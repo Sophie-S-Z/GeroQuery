@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css } from "../lib/theme.js";
+import { chartStyle, css, plotted } from "../lib/theme.js";
 
 /**
  * Weighted survival curves by dysregulation quartile, with a number-at-risk
@@ -100,7 +100,7 @@ export default function SurvivalCurves({ survival }) {
         ),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [quartiles]);
 
@@ -123,7 +123,7 @@ export default function SurvivalCurves({ survival }) {
       <h2 className="panel-title">Survival by dysregulation quartile</h2>
       <div className="chart" ref={host} role="img" aria-label="Weighted survival curves by dysregulation quartile" />
 
-      <div className="table-scroll" style={{ marginTop: "0.6rem" }}>
+      <div className="table-scroll" tabIndex={0} style={{ marginTop: "0.6rem" }}>
         <table className="at-risk">
           <thead>
             <tr>

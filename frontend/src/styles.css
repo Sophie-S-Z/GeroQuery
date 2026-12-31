@@ -32,7 +32,7 @@
   --paper-sunken: #e0ddd6;
   --ink: #16171b;
   --ink-soft: #4a4b52;
-  --ink-faint: #75767e;
+  --ink-faint: #606167;
   --rule: #cbc7be;
   --rule-strong: #a9a49a;
 
@@ -40,6 +40,11 @@
   --up: #a8481a;
   --down: #2b4585;
   --null: #7b776f;
+
+  /* The same warm neutral, darkened only enough for body text. --null itself
+     is tuned for marks against --up and --down and must not move; a mark needs
+     3:1 and a word needs 4.5:1, so they cannot be the same value. */
+  --null-text: #64605a;
   --up-wash: rgba(168, 72, 26, 0.12);
   --down-wash: rgba(43, 69, 133, 0.12);
 
@@ -124,7 +129,7 @@
   --paper-sunken: #0a0b0f;
   --ink: #e8e6e1;
   --ink-soft: #a8a7a2;
-  --ink-faint: #7b7c85;
+  --ink-faint: #80818a;
   --rule: #2a2c35;
   --rule-strong: #454854;
   --up: #e8834a;
@@ -141,6 +146,7 @@
      the ramp when it needed to stay put. Verified with the palette validator
      in both themes, not by eye — docs/VISUAL_AND_STATISTICAL_PLAN.md §6. */
   --null: #7d7568;
+  --null-text: #898176;
   --up-wash: rgba(232, 131, 74, 0.15);
   --down-wash: rgba(134, 168, 234, 0.15);
   --seq-1: #5f79ad;
@@ -157,7 +163,7 @@
     --paper-sunken: #0a0b0f;
     --ink: #e8e6e1;
     --ink-soft: #a8a7a2;
-    --ink-faint: #7b7c85;
+    --ink-faint: #80818a;
     --rule: #2a2c35;
     --rule-strong: #454854;
     --up: #e8834a;
@@ -169,7 +175,8 @@
        fixed and this one was not, so half the dark-mode users still got the
        collapsed verdict colours. Verified by `node frontend/validate_palette.js`. */
     --null: #7d7568;
-    --up-wash: rgba(232, 131, 74, 0.15);
+    --null-text: #898176;
+  --up-wash: rgba(232, 131, 74, 0.15);
     --down-wash: rgba(134, 168, 234, 0.15);
     /* Dark surface: the ramp runs dim→bright as the quartile rises. */
     --seq-1: #5f79ad;
@@ -207,6 +214,24 @@ body {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "zero" 1;
+}
+
+/* Links carry the page's own ink and are marked by the underline, not by a
+   colour this palette never defined. Only `footer a` had a rule, so every
+   other link fell back to the user agent's blue: on the dark theme that
+   measured 1.88:1 against the surface, the one place in the app where text
+   was genuinely unreadable rather than merely dim. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--hairline-strong);
+  transition: text-decoration-color var(--t-fast) var(--ease);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
@@ -383,7 +408,7 @@ main > * {
   color: var(--ink);
 }
 
-.tab[aria-selected="true"] {
+.tab[aria-current="page"] {
   color: var(--ink);
 }
 
@@ -840,7 +865,7 @@ th.num {
 }
 
 .null {
-  color: var(--null);
+  color: var(--null-text);
 }
 
 /* Explanatory prose is read, not glanced at: --ink-soft clears WCAG AA

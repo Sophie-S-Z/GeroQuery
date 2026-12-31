@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 
 /**
  * The forest plot. One row per contrast, each a 95% interval around a
@@ -193,7 +193,7 @@ export default function ForestPlot({ contrasts, pooled, symbol }) {
       marks,
     });
 
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [contrasts, pooled, symbol]);
 

@@ -13,7 +13,7 @@ test.describe("overview (landing)", () => {
     await page.goto("/");
 
     // Default view, no query string needed.
-    await expect(page.locator('.tab[aria-selected="true"]')).toHaveText(/overview/i);
+    await expect(page.locator('.tab[aria-current="page"]')).toHaveText(/overview/i);
 
     const meta = await metaJson();
     const pi = meta.prediction_interval;
@@ -60,7 +60,7 @@ test.describe("overview (landing)", () => {
 
   test("/ focuses gene search from any view", async ({ page }) => {
     await page.goto("/?view=panel");
-    await expect(page.locator(".tab[aria-selected=\"true\"]")).toHaveText(/panel/i);
+    await expect(page.locator('.tab[aria-current="page"]')).toHaveText(/panel/i);
     await page.keyboard.press("/");
     await expect(page).toHaveURL(/view=gene/);
     await expect(page.locator("#gene-search")).toBeFocused();

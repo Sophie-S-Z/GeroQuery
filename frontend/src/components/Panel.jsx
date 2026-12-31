@@ -63,6 +63,13 @@ export default function Panel() {
 
   return (
     <>
+      <div className="readout-head">
+        <div>
+          <h1 className="section-title">Panel</h1>
+          <p className="gene-meta">Which contrasts carry the corpus, and what drops out without them</p>
+        </div>
+      </div>
+
       {hasInfluence ? (
         <div className="panel">
           <h2 className="panel-title">Which contrast bends the corpus</h2>
@@ -119,7 +126,7 @@ export default function Panel() {
             contrasts; the Series column shows which contrasts were combined.
           </p>
         ) : null}
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

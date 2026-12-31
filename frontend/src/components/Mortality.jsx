@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import SurvivalCurves from "./SurvivalCurves.jsx";
-import { chartStyle, css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, plotted, referenceRule } from "../lib/theme.js";
 import { json } from "../lib/db.js";
 import { fmtHR, fmtHRInterval, fmtInt, fmtP } from "../lib/format.js";
 
@@ -73,7 +73,7 @@ export default function Mortality() {
         }),
       ],
     });
-    host.current.replaceChildren(chart);
+    host.current.replaceChildren(plotted(chart));
     return () => chart.remove();
   }, [data]);
 
@@ -102,6 +102,13 @@ export default function Mortality() {
 
   return (
     <>
+      <div className="readout-head">
+        <div>
+          <h1 className="section-title">Mortality</h1>
+          <p className="gene-meta">Whether the clocks predict who died, on people measured once</p>
+        </div>
+      </div>
+
       <div className="panel">
         <h2 className="panel-title">
           NHANES 1999–2002 · clocks, health state, and mortality on the same people
@@ -141,7 +148,7 @@ export default function Mortality() {
 
       <div className="panel">
         <h2 className="panel-title">Does either add anything over the other?</h2>
-        <div className="table-scroll">
+        <div className="table-scroll" tabIndex={0}>
           <table>
             <thead>
               <tr>

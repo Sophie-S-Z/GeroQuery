@@ -26,7 +26,7 @@ test.describe("shell", () => {
       const problems = watchForErrors(page);
       await page.goto(`/?view=${view}`);
 
-      await expect(page.locator(`.tab[aria-selected="true"]`)).toHaveText(new RegExp(label, "i"));
+      await expect(page.locator(`.tab[aria-current="page"]`)).toHaveText(new RegExp(label, "i"));
       // Something that took data to draw, not just a heading the bundle carries.
       await expect(
         page.locator(".chart svg, table tbody tr, .state-title").first(),
