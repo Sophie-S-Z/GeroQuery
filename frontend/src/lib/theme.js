@@ -35,6 +35,25 @@ export function css() {
 }
 
 /**
+ * The shared frame every chart is drawn in.
+ *
+ * Twelve charts each wrote this object out by hand, and the only thing that
+ * varied was the type size: eight at 10px and four at 11px, split along no
+ * line anyone could name — two large scatters sat at 11 while two others sat
+ * at 10. That is drift, not a decision, so it is settled here at 11px, the
+ * more legible of the two, and stated once.
+ *
+ * Mono because every value on these axes is a measurement, and tabular figures
+ * keep tick labels from shifting as digits change.
+ */
+export const chartStyle = (c) => ({
+  background: "transparent",
+  color: c.inkFaint,
+  fontFamily: c.mono,
+  fontSize: "11px",
+});
+
+/**
  * The no-effect reference, drawn heavier than any other rule on the page.
  *
  * The whole claim of this tool is that an interval can straddle that reference

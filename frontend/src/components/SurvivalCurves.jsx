@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css } from "../lib/theme.js";
+import { chartStyle, css } from "../lib/theme.js";
 
 /**
  * Weighted survival curves by dysregulation quartile, with a number-at-risk
@@ -60,7 +60,7 @@ export default function SurvivalCurves({ survival }) {
       marginLeft: 48,
       marginBottom: 42,
       marginRight: 34,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: { label: "years of follow-up →", grid: true, nice: true },
       y: {
         label: "↑ surviving",

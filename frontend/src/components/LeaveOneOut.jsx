@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { shortLabel, withShortLabels } from "./ForestPlot.jsx";
 
 /**
@@ -76,13 +76,13 @@ export default function LeaveOneOut({ contrasts, pooled, symbol }) {
     ];
 
     const chart = Plot.plot({
-      marginLeft: 132,
+      marginLeft: 164,
       marginRight: 16,
       marginTop: 8,
       marginBottom: 34,
-      width: 340,
+      width: 380,
       height: Math.max(180, rows.length * 21 + 54),
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: {
         domain,
         label: "pooled g with the row removed",

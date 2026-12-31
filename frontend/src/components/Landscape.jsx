@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { effectDistribution, panelSummary, topGenes } from "../lib/db.js";
 import { fmtEffect, fmtInterval, fmtLfsr } from "../lib/format.js";
 
@@ -47,7 +47,7 @@ export default function Landscape({ species, direction, onPick, onSpecies, onDir
       height: 260,
       marginLeft: 54,
       marginBottom: 38,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: { label: "Pooled effect (Hedges' g) →", nice: true },
       y: { label: "↑ genes", grid: true },
       color: {

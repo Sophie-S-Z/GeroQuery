@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { withShortLabels } from "./ForestPlot.jsx";
 
 // Bars per species. Past a few dozen a bar chart stops being read and starts
@@ -63,7 +63,7 @@ export default function CorpusInfluence({ ranking, byStudy }) {
         marginBottom: 36,
         width: 760,
         height: here.length * 19 + 54,
-        style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+        style: chartStyle(c),
         x: {
           domain: [0, max],
           label: "mean leave-one-out shift per gene measured →",

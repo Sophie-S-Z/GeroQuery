@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import SurvivalCurves from "./SurvivalCurves.jsx";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { json } from "../lib/db.js";
 import { fmtHR, fmtHRInterval, fmtInt, fmtP } from "../lib/format.js";
 
@@ -45,7 +45,7 @@ export default function Mortality() {
       height: rows.length * 30 + 80,
       marginLeft: 108,
       marginBottom: 42,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: { label: "Hazard ratio per SD of age acceleration →", nice: true, grid: true },
       y: { label: null, domain: rows.map((r) => r.label) },
       marks: [
