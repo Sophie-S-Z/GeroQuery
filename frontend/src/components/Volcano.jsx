@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { volcanoPoints } from "../lib/db.js";
 import { fmtEffect, fmtInt, fmtLfsr } from "../lib/format.js";
 
@@ -115,7 +115,7 @@ export default function Volcano({ species, onPick, onSpecies }) {
       marginLeft: 58,
       marginBottom: 42,
       marginRight: 24,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: {
         label: "← lower with age    pooled Hedges' g    higher with age →",
         labelAnchor: "center",

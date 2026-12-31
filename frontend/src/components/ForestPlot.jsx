@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as Plot from "@observablehq/plot";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 
 /**
  * The forest plot. One row per contrast, each a 95% interval around a
@@ -171,13 +171,13 @@ export default function ForestPlot({ contrasts, pooled, symbol }) {
     }
 
     const chart = Plot.plot({
-      marginLeft: 132,
+      marginLeft: 150,
       marginRight: 18,
       marginTop: 8,
       marginBottom: 34,
       width: 720,
       height: Math.max(180, rows.length * 21 + (pooled ? 46 : 0) + 54),
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "10px" },
+      style: chartStyle(c),
       x: {
         domain,
         label: "← lower with age    Hedges' g    higher with age →",

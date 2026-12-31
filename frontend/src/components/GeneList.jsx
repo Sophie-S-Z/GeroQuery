@@ -10,7 +10,7 @@ import {
   fmtLfsr,
   fmtPct,
 } from "../lib/format.js";
-import { css } from "../lib/theme.js";
+import { chartStyle, css } from "../lib/theme.js";
 
 const MAX_GENES = 2000;
 
@@ -129,7 +129,7 @@ export default function GeneList({ genes, species, onUpdate, onPick }) {
       marginRight: 14,
       marginTop: 4,
       marginBottom: 24,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "11px" },
+      style: chartStyle(c),
       x: { domain: [0, 1], tickFormat: "%", label: null, grid: true },
       y: { label: null, domain: groups.map(([group]) => group) },
       color: { domain: ["increases", "decreases", "no_evidence"], range: [c.up, c.down, c.null_] },

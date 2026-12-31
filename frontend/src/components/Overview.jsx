@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { DATA_BASE, json } from "../lib/db.js";
-import { css } from "../lib/theme.js";
+import { chartStyle, css } from "../lib/theme.js";
 import { fmtInt, fmtPct } from "../lib/format.js";
 import HeroPlate from "./HeroPlate.jsx";
 import { shortLabel } from "./ForestPlot.jsx";
@@ -71,7 +71,7 @@ export default function Overview({ onNavigate, onPick }) {
       marginRight: 62,
       marginTop: 6,
       marginBottom: 28,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "11px" },
+      style: chartStyle(c),
       x: { label: null, grid: true, nice: true },
       y: { label: null, domain: rows.map((r) => r.stage) },
       marks: [

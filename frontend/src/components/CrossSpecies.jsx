@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { json } from "../lib/db.js";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 import { fmtEffect } from "../lib/format.js";
 
 /**
@@ -61,7 +61,7 @@ export default function CrossSpecies({ onPick }) {
       marginBottom: 48,
       marginTop: 30,
       marginRight: 16,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "11px" },
+      style: chartStyle(c),
       x: { domain: [lo, hi], label: "human pooled g →", grid: true, nice: true },
       y: { domain: [lo, hi], label: "↑ mouse pooled g", grid: true, nice: true },
       marks: [

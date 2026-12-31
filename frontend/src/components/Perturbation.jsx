@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Plot from "@observablehq/plot";
 import { json, knockdownsScoredTwice, replicatingKnockdowns } from "../lib/db.js";
-import { css, referenceRule } from "../lib/theme.js";
+import { chartStyle, css, referenceRule } from "../lib/theme.js";
 
 /**
  * The perturbation layer — a separate surface, on purpose.
@@ -50,7 +50,7 @@ export default function Perturbation({ onPick }) {
       marginBottom: 48,
       marginTop: 30,
       marginRight: 16,
-      style: { background: "transparent", color: c.inkFaint, fontFamily: c.mono, fontSize: "11px" },
+      style: chartStyle(c),
       x: { label: "RPE1 adjusted score →", grid: true, nice: true },
       y: { label: "↑ K562 adjusted score", grid: true, nice: true },
       marks: [
